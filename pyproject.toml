@@ -1,0 +1,19 @@
+[project]
+name = "ai-eng-full-course"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "jose7prakash", email = "jose7prakash.dev@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+]
+
+[project.scripts]
+ai-eng-full-course = "ai_eng_full_course:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
