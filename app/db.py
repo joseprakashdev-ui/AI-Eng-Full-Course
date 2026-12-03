@@ -83,6 +83,22 @@ def save_message(
         )
 
 
+def list_sections() -> list[str]:
+    with connect() as conn:
+        rows = conn.execute(
+            "select distinct section from knowledge_base order by section"
+        ).fetchall()
+        return [row["section"] for row in rows]
+
+
+def get_section(section: str) -> list[dict]:
+    with connect() as conn:
+        return conn.execute(
+            "select title, content from knowledge_base where section = %s order by id",
+            (section,),
+        ).fetchall()
+
+
 def list_events(limit: int = 100) -> list[dict]:
     with connect() as conn:
         return conn.execute("select * from events order by id desc limit %s", (limit,)).fetchall()
